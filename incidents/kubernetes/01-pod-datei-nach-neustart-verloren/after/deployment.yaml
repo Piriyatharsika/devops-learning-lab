@@ -1,0 +1,27 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: storage-incident-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: storage-incident-app
+  template:
+    metadata:
+      labels:
+        app: storage-incident-app
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: app-data
+              mountPath: /usr/share/nginx/html/data
+      volumes:
+        - name: app-data
+          persistentVolumeClaim:
+            claimName: storage-incident-pvc
